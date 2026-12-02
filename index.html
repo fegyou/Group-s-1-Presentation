@@ -1683,6 +1683,253 @@
         margin-bottom: 4px;
       }
 
+      /* Slide cảm ơn - hoạt ảnh nhẹ chạy vô hạn */
+      .thanks-slide {
+        min-height: 620px;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        isolation: isolate;
+        background:
+          radial-gradient(
+            circle at 50% 48%,
+            rgba(255, 246, 211, 0.88),
+            transparent 24%
+          ),
+          linear-gradient(
+            145deg,
+            rgba(74, 42, 23, 0.04),
+            rgba(229, 183, 76, 0.12)
+          );
+      }
+
+      .thanks-slide.active {
+        display: flex;
+      }
+
+      .thanks-orbit,
+      .thanks-petals,
+      .thanks-rim {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .thanks-rim {
+        inset: 18px;
+        border: 1px solid rgba(184, 130, 29, 0.28);
+        border-radius: 14px;
+      }
+
+      .thanks-rim::before,
+      .thanks-rim::after {
+        content: "";
+        position: absolute;
+        width: 130px;
+        height: 130px;
+        border: 1px solid var(--gold-bright);
+        border-radius: 50%;
+        opacity: 0.32;
+        animation: thanksOrbit 12s linear infinite;
+      }
+
+      .thanks-rim::before {
+        left: -66px;
+        top: -66px;
+      }
+
+      .thanks-rim::after {
+        right: -66px;
+        bottom: -66px;
+        animation-direction: reverse;
+      }
+
+      .thanks-content {
+        position: relative;
+        z-index: 3;
+        max-width: 760px;
+        padding: 40px 20px;
+      }
+
+      .thanks-seal {
+        width: 86px;
+        height: 86px;
+        margin: 0 auto 18px;
+        border-radius: 50%;
+        border: 2px solid var(--gold-bright);
+        display: grid;
+        place-items: center;
+        color: var(--walnut);
+        background: linear-gradient(145deg, #fffaf0, #eedba9);
+        box-shadow:
+          0 0 0 8px rgba(229, 183, 76, 0.12),
+          0 18px 50px rgba(74, 42, 23, 0.16);
+        font-family: var(--serif);
+        font-size: 38px;
+        animation: thanksBreath 3.2s var(--ease) infinite;
+      }
+
+      .thanks-kicker {
+        display: inline-block;
+        margin-bottom: 12px;
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--walnut);
+        animation: thanksRise 1s var(--ease) both;
+      }
+
+      .thanks-title {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: clamp(54px, 8vw, 94px);
+        line-height: 0.94;
+        letter-spacing: 0;
+        color: var(--walnut);
+        text-shadow: 0 7px 30px rgba(184, 130, 29, 0.14);
+        animation: thanksRise 1.15s 0.12s var(--ease) both;
+      }
+
+      .thanks-title span {
+        display: block;
+        margin-top: 12px;
+        font-size: 0.33em;
+        line-height: 1.2;
+        color: var(--gold);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .thanks-copy {
+        margin: 18px auto 0;
+        max-width: 540px;
+        color: var(--muted);
+        font-family: var(--serif);
+        font-size: clamp(17px, 2vw, 21px);
+        line-height: 1.55;
+        animation: thanksRise 1.15s 0.24s var(--ease) both;
+      }
+
+      .thanks-line {
+        width: 220px;
+        height: 1px;
+        margin: 24px auto 0;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+        position: relative;
+      }
+
+      .thanks-line::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--blossom);
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 16px var(--gold-bright);
+        animation: thanksDot 2.4s ease-in-out infinite;
+      }
+
+      .thanks-petal {
+        position: absolute;
+        top: -28px;
+        left: var(--x);
+        width: var(--size);
+        height: calc(var(--size) * 0.7);
+        border-radius: 80% 20% 80% 20%;
+        background: rgba(223, 160, 170, 0.72);
+        opacity: 0;
+        animation: thanksFall var(--duration) var(--delay) linear infinite;
+      }
+
+      .thanks-petal:nth-child(2n) {
+        background: rgba(248, 206, 106, 0.68);
+      }
+
+      @keyframes thanksRise {
+        from {
+          opacity: 0;
+          transform: translateY(22px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes thanksBreath {
+        0%,
+        100% {
+          transform: scale(1) rotate(-2deg);
+          box-shadow:
+            0 0 0 8px rgba(229, 183, 76, 0.12),
+            0 18px 50px rgba(74, 42, 23, 0.16);
+        }
+        50% {
+          transform: scale(1.06) rotate(2deg);
+          box-shadow:
+            0 0 0 15px rgba(229, 183, 76, 0.06),
+            0 22px 58px rgba(74, 42, 23, 0.2);
+        }
+      }
+
+      @keyframes thanksOrbit {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes thanksDot {
+        0%,
+        100% {
+          left: 12%;
+        }
+        50% {
+          left: 88%;
+        }
+      }
+
+      @keyframes thanksFall {
+        0% {
+          opacity: 0;
+          transform: translate3d(0, -20px, 0) rotate(0deg);
+        }
+        10% {
+          opacity: 0.9;
+        }
+        50% {
+          transform: translate3d(28px, 330px, 0) rotate(220deg);
+        }
+        90% {
+          opacity: 0.75;
+        }
+        100% {
+          opacity: 0;
+          transform: translate3d(-18px, 700px, 0) rotate(520deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .thanks-slide *,
+        .thanks-petal,
+        .thanks-rim::before,
+        .thanks-rim::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+        }
+      }
+
       .ref-line {
         margin-top: 16px;
         padding-top: 12px;
@@ -2027,6 +2274,7 @@
           <button class="tab" data-go="7" type="button">Câu 7</button>
           <button class="tab" data-go="8" type="button">Tổng kết</button>
           <button class="tab" data-go="9" type="button">Sơ đồ tư duy</button>
+          <button class="tab" data-go="10" type="button">Cảm ơn</button>
         </nav>
 
         <div class="pager">
@@ -2038,7 +2286,7 @@
           >
             ←
           </button>
-          <span class="p-count" id="pCount">1 / 10</span>
+          <span class="p-count" id="pCount">1 / 11</span>
           <button
             class="p-btn"
             id="nextBtn"
@@ -3182,6 +3430,63 @@
           </div>
         </div>
       </section>
+
+      <!-- SLIDE 10: CẢM ƠN -->
+      <section class="slide thanks-slide" data-slide="10">
+        <div class="thanks-rim" aria-hidden="true"></div>
+        <div class="thanks-petals" aria-hidden="true">
+          <i
+            class="thanks-petal"
+            style="--x: 8%; --size: 15px; --duration: 9s; --delay: -2s"
+          ></i>
+          <i
+            class="thanks-petal"
+            style="--x: 17%; --size: 11px; --duration: 11s; --delay: -7s"
+          ></i>
+          <i
+            class="thanks-petal"
+            style="--x: 28%; --size: 18px; --duration: 13s; --delay: -4s"
+          ></i>
+          <i
+            class="thanks-petal"
+            style="--x: 39%; --size: 13px; --duration: 10s; --delay: -8s"
+          ></i>
+          <i
+            class="thanks-petal"
+            style="--x: 51%; --size: 16px; --duration: 12s; --delay: -1s"
+          ></i>
+          <i
+            class="thanks-petal"
+            style="--x: 63%; --size: 12px; --duration: 9s; --delay: -5s"
+          ></i>
+          <i
+            class="thanks-petal"
+            style="--x: 74%; --size: 17px; --duration: 14s; --delay: -9s"
+          ></i>
+          <i
+            class="thanks-petal"
+            style="--x: 84%; --size: 13px; --duration: 10s; --delay: -3s"
+          ></i>
+          <i
+            class="thanks-petal"
+            style="--x: 93%; --size: 15px; --duration: 12s; --delay: -6s"
+          ></i>
+        </div>
+
+        <div class="thanks-content scroll-reveal is-visible">
+          <div class="thanks-seal" aria-hidden="true">謝</div>
+          <div class="thanks-kicker">Hải khẩu linh từ • Đoàn Thị Điểm</div>
+          <h2 class="thanks-title">
+            Cảm ơn
+            <span>Đã chú ý lắng nghe và theo dõi</span>
+          </h2>
+          <p class="thanks-copy">
+            Kính chúc cô giáo và các bạn luôn giữ niềm yêu thích văn học truyền
+            kì cùng những giá trị nhân văn của dân tộc.
+          </p>
+          <div class="thanks-line" aria-hidden="true"></div>
+        </div>
+      </section>
     </main>
 
     <script>
@@ -4151,6 +4456,7 @@
           "CÂU 7",
           "TỔNG KẾT",
           "SƠ ĐỒ TƯ DUY",
+          "CẢM ƠN",
         ];
         const pageSummaries = [
           {
@@ -4193,6 +4499,10 @@
             shortTitle: "Sơ đồ tư duy",
             desc: "Hệ thống hóa toàn bộ bài học Hải khẩu linh từ qua sơ đồ rẽ nhánh tương tác.",
           },
+          {
+            shortTitle: "Cảm ơn",
+            desc: "Kết thúc bài thuyết trình với lời tri ân thầy cô và các bạn đã theo dõi.",
+          },
         ];
 
         function pickMode(fromIdx, toIdx) {
@@ -4205,6 +4515,8 @@
           if (fromIdx === 6 && toIdx === 7) return "burn";
           if (fromIdx === 7 && toIdx === 8) return "flipbook";
           if (fromIdx === 8 && toIdx === 9) return "penbook";
+          if (fromIdx === 9 && toIdx === 10) return "flipbook";
+          if (fromIdx === 10 && toIdx === 0) return "burn";
           return "card45";
         }
 
